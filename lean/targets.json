@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-162403-ADA0-YangChuZhangPsiCompleteMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every real parameter $a$, the function $x\\mapsto -G_a(x)$ is completely monotone on $(0,\\infty)$ if and only if $a\\le \\frac{155}{294}$?",
+          "title": "Yang–Chu–Zhang Conjecture 1(ii) on complete monotonicity of the negated digamma remainder",
+          "value": "The cutoff $155/294$ comes from a necessary bound in Remark 3. The conjecture asks whether that bound also guarantees the alternating derivative inequalities at every positive argument and every order for $-G_a$."
+        },
+        "zh": {
+          "statement": "对任意实参数 $a$，函数 $x\\mapsto -G_a(x)$ 在 $(0,\\infty)$ 上完全单调的充要条件是否为 $a\\le \\frac{155}{294}$？",
+          "title": "负 digamma 余项的完全单调性（Yang–Chu–Zhang 猜想 1(ii)）",
+          "value": "阈值 $155/294$ 来自注记 3 给出的必要条件。猜想询问该界能否保证 $-G_a$ 在每个正实点的所有阶导数都满足交替符号不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhen-Hang Yang"
+        ],
+        "locator": "§4, Conjecture 1(ii), p. 14. The definitions appear in §1, equations (1.1), (1.2) and (1.10), pp. 1 and 3, and §3, Theorem 4, equation (3.3), p. 12.",
+        "path": "README.md",
+        "prior_credit": "Zhen-Hang Yang formulated the conjecture and gave the necessary bound in Remark 3 of the 2014 preprint. The 2015 journal version is by Yang, Yu-Ming Chu and Xiao-Hui Zhang. The TrureTuring archive records an independent written refutation by MJ Kang in MathDB 328867. The cited TrureTuring declaration formally refutes the sufficient direction at a parameter below the proposed cutoff.",
+        "revision": "454570cbf039e94a11438161cd22064dbb65386f",
+        "sha256": "76212c8c852fb2c0f372e77dfac9b763dd234160be64ed78e098caf4b9cd6c0b"
+      },
+      "state": "preparing",
+      "target_digest": "c3a3417420e5d85d449f1ec6a23c67df88e679577dc4b946f1e054902c43c4b8"
+    }
+  }
 }
