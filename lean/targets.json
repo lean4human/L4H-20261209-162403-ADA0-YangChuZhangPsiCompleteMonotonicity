@@ -24,6 +24,30 @@
           "value": "阈值 $155/294$ 来自注记 3 给出的必要条件。猜想询问该界能否保证 $-G_a$ 在每个正实点的所有阶导数都满足交替符号不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The equivalence includes equality at a = 155/294 and the function test includes derivative order zero. The original interval excludes x = 0.",
+        "correspondence": {
+          "conclusion": "The conjecture demands an equivalence between complete monotonicity of x mapped to negative G at a and the inclusive inequality a ≤ 155/294.",
+          "correspondence": "The frozen README and published bilingual statement give the same parameter range and equivalence. The Lean definitions preserve the polynomial, signs and all-order derivative test.",
+          "definitions": "Equations (1.1), (1.2), (1.10) and (3.3) fix the sign condition, digamma, shifted logarithmic remainder and parameterized polynomial combination.",
+          "hypotheses": "The parameter ranges over all real numbers. Positive x is the domain of the input function and each derivative evaluation. The parameter bound occurs inside the equivalence.",
+          "reviewer": "site-review-DwjWex_LOQWGnGdaAtLQo9XfUtHoq8759_eLlyPrglg",
+          "scope": "This registration covers Conjecture 1(ii). Conjecture 1(i) and Problem 1 have separate conclusions. Theorem 4 studies G itself.",
+          "source_statement": "Yang, arXiv:1409.6411v1, §4, Conjecture 1(ii), printed p. 14, asserts complete monotonicity of the negative G on the positive half-line exactly at parameters a ≤ 155/294."
+        },
+        "dependencies": "The target needs Mathlib for complex digamma, the real logarithm, smoothness and iterated real derivatives. The proof citation pins a separate full TrureTuring revision and declaration.",
+        "domains": "The scalar variables a and x are real, the argument belongs to the open half-line (0, ∞), and derivative orders range over natural numbers including zero.",
+        "evidence": {
+          "audit_sha256": "0c4b0321d828ce0bb407a3f68946ab7d0fd9b892a22c607c66e55980354df6a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "82751cdca08116388eaee57aacc90379cb03a9fffd6a6db2df555cb02b597119"
+        },
+        "nonvacuity": "The input interval is nonempty and the bound holds for real parameters such as a = 0. Sufficiency requires smoothness and all derivative signs across the interval for each parameter satisfying the bound.",
+        "preparer": "site-publication-454570cbf039e94a11438161cd22064dbb65386f",
+        "reviewer": "site-review-DwjWex_LOQWGnGdaAtLQo9XfUtHoq8759_eLlyPrglg",
+        "source_sha256": "76212c8c852fb2c0f372e77dfac9b763dd234160be64ed78e098caf4b9cd6c0b",
+        "target_digest": "c3a3417420e5d85d449f1ec6a23c67df88e679577dc4b946f1e054902c43c4b8"
+      },
       "source": {
         "authors": [
           "Zhen-Hang Yang"
@@ -34,7 +58,7 @@
         "revision": "454570cbf039e94a11438161cd22064dbb65386f",
         "sha256": "76212c8c852fb2c0f372e77dfac9b763dd234160be64ed78e098caf4b9cd6c0b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c3a3417420e5d85d449f1ec6a23c67df88e679577dc4b946f1e054902c43c4b8"
     }
   }
