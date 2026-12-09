@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every positive x is included down to the open endpoint at zero. The values of the total Lean functions at nonpositive inputs fall outside the source domain.",
+      "clause": "digamma-remainder",
+      "conclusion": "The Lean remainder keeps the shift by one half inside the digamma argument and subtracts the natural logarithm of x outside it, as in equation (1.10).",
+      "definitions": "Equation (1.2) defines real digamma as Gamma prime divided by Gamma. At the positive real argument x plus one half, the real part of complex digamma gives this real function. Real.log gives the natural logarithm in (1.10).",
+      "dependencies": "The definition directly uses the real part of Mathlib Complex.digamma at a real-to-complex coercion and Mathlib Real.log.",
+      "hypotheses": "The paper assumes x > 0, so the natural logarithm and the shifted digamma argument lie in their source domains. The target predicate enforces positivity at each point.",
+      "nonvacuity": "The domain contains x = 1, where both the logarithm and digamma at x plus one half are defined. It also contains every smaller and larger positive argument.",
+      "quantifiers": "The definition applies at every positive real argument x and does not involve the real parameter a.",
+      "scope_and_credit": "Yang gives the digamma definition in (1.2) and uses it for the remainder in equation (1.10) of the 2014 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjecture uses the definition for x strictly above zero and every real a, including the proposed cutoff itself.",
+      "clause": "parameterized-polynomial",
+      "conclusion": "Equation (3.3) specifies G as written. The target applies unary negation to the value of the entire function G at the fixed a.",
+      "definitions": "The Lean expression multiplies x to the fourth plus a times x squared plus (7/40) times a minus 31/336 by 24 times R(x), then subtracts the whole parenthesis x squared minus 7/40 plus a.",
+      "dependencies": "The formula uses the audited R definition and real arithmetic with natural powers and constants interpreted as real rationals.",
+      "hypotheses": "The definition of G places no sign or size condition on a. Positivity of x comes from the domain of R and the complete-monotonicity predicate.",
+      "nonvacuity": "The parameter and argument domains include a = 0 and x = 1, at which the full polynomial combination is defined.",
+      "quantifiers": "The definition takes real a and real x. The proposition quantifies all a, and complete monotonicity tests the resulting function on the whole positive half-line.",
+      "scope_and_credit": "Yang introduces G in Theorem 4, equation (3.3), where the theorem studies strict complete monotonicity of G itself with its own parameter range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural order zero tests the function value itself. The open half-line excludes x = 0 and contains every strictly positive x.",
+      "clause": "complete-monotonicity",
+      "conclusion": "The product of the nth power of negative one and the nth derivative must be nonnegative, matching the weak inequality in the source definition.",
+      "definitions": "ContDiffOn at order top expresses smoothness. Existence of every successive derivative on an open interval yields continuity of each preceding derivative, and ordinary iteratedDeriv evaluates those derivatives at interior points.",
+      "dependencies": "Mathlib Set.Ioi, ContDiffOn and iteratedDeriv provide the interval, smoothness and ordinary derivatives used by the target.",
+      "hypotheses": "The definition requires differentiability of every order and restricts the sign inequalities to the same positive real interval as the paper.",
+      "nonvacuity": "The constant zero function exhibits the smoothness and weak-sign conditions on this nonempty half-line. At order zero the sign condition tests the value of the given function.",
+      "quantifiers": "Every natural derivative order n and every real x satisfying x > 0 is tested. Smoothness is required on the entire open half-line.",
+      "scope_and_credit": "Equation (1.1) in Yang’s preprint fixes the weak alternating sign condition and explicitly starts the derivative order at zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes a = 155/294 and the universal parameter binder includes values on both sides of it. The derivative test includes n = 0 and requires x > 0.",
+      "clause": "universal-equivalence",
+      "conclusion": "The Lean biconditional retains the necessary direction from complete monotonicity to the bound and the sufficient direction from the bound to complete monotonicity.",
+      "definitions": "The left side tests complete monotonicity of x mapped to the negative of G at the fixed a. The right side compares a with the real quotient 155/294.",
+      "dependencies": "The claim uses the preceding Mathlib-based definitions. The separately pinned TrureTuring declaration proves the negation of the matching claim.",
+      "hypotheses": "Positivity of x delimits the function domain. The parameter bound sits inside the equivalence and supplies the premise when using the sufficient direction.",
+      "nonvacuity": "The premise of sufficiency holds at a = 0 and across a whole half-line. Failure of complete monotonicity at any such parameter can refute the universal equivalence.",
+      "quantifiers": "The outer universal binder ranges over all real parameters. Its complete-monotonicity side also ranges over every natural order and every positive real input.",
+      "scope_and_credit": "Yang states the conjecture in the 2014 preprint and Yang, Chu and Zhang restate it in the 2015 journal version. Remark 3 supplies the necessary bound. The later refutation targets sufficiency.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "82751cdca08116388eaee57aacc90379cb03a9fffd6a6db2df555cb02b597119",
+  "repository": "lean4human/L4H-20261209-162403-ADA0-YangChuZhangPsiCompleteMonotonicity",
+  "reviewer_operation": "site-review-DwjWex_LOQWGnGdaAtLQo9XfUtHoq8759_eLlyPrglg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses account for the fixed preprint’s digamma and remainder, the full polynomial definition, all-order complete monotonicity and the universal two-way conjecture. Each clause is anchored in the frozen README and Target.lean. The definition includes derivative order zero and every positive argument, and the parameter inequality includes equality. Remark 3 gives the necessary bound. The full conjecture asserts both directions, and the later result contradicts sufficiency. The neighboring quotient conjecture and polynomial-coefficient problem have separate conclusions.",
+  "source_digest": "76212c8c852fb2c0f372e77dfac9b763dd234160be64ed78e098caf4b9cd6c0b",
+  "target_id": "proposition"
+}
